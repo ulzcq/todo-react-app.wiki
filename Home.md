@@ -8,11 +8,8 @@
 - [브라우저의 작동원리 및 React 간단 문법](https://github.com/ulzcq/todo-react-app/wiki/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%9D%98-%EC%9E%91%EB%8F%99%EC%9B%90%EB%A6%AC-%EB%B0%8F-React-%EA%B0%84%EB%8B%A8-%EB%AC%B8%EB%B2%95)
 
 
-## 의문점
-- 교재 코드에서는 service 레이어의 파라미터로 entity를 받음. 즉 controller가 entity를 사용함. 대신에 final 을 붙여서 전달함으로써 변경안되게 신경쓴 것 같음.
-
 ### TO-DO
-- 프론트엔드 서비스 개발 182~215
+- 프론트엔드 서비스 개발 182~215 ✅
 - 서비스 통합 216~235
 - 인증 백엔드 통합 237~292
 - 인증 프론트엔드 통합
