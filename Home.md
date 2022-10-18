@@ -11,7 +11,7 @@
 - JSON(JavaScript Object Notation) : 오브젝트를 표현하기 위한 문자열. 이름은 왜? 자바스크립트랑 오브젝트 생성 형식이 같아서.
 - 서비스에서 컨트롤러로 exception을 날릴 때 DB 내부 로직을 캡슐화 하기 위해 e를 리턴하지 않고 새 exception 오브젝트를 리턴 (이유를 몰랐는데 이거였군..!)
 - 서비스의 데이터 수정/삭제 메서드에서 핵심로직 실행 후, 새로 데이터 조회 메서드를 호출과 동시에 반환하면 자동으로 리스트가 갱신됨!
-- [React 설치 및 Front end 개발 환경 세팅](https://github.com/ulzcq/rest-todo/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
+- [React 설치 및 Front end 개발 환경 세팅](https://github.com/ulzcq/todo-react-app/wiki/React-%EC%84%A4%EC%B9%98-%EB%B0%8F-Front-end-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD-%EC%84%B8%ED%8C%85)
 - [브라우저의 작동원리 및 React 간단 문법](https://github.com/ulzcq/rest-todo/wiki/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%9D%98-%EC%9E%91%EB%8F%99%EC%9B%90%EB%A6%AC-%EB%B0%8F-React-%EA%B0%84%EB%8B%A8-%EB%AC%B8%EB%B2%95)
 
 
