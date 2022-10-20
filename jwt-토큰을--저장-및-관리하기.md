@@ -26,8 +26,10 @@ export function signin(userDTO){
     });
 }
 ```
-api 콜을 할 때마다 토큰을 꺼내와 헤더에 추가해주자. 로그인을 제외한 모든 API 콜은 call 메서드로 요청되므로, call에서 로컬스토리지에 토큰이 존재하는 경우
-헤더에 토큰을 추가한다.
+요청때마다 토큰을 꺼내와 헤더에 추가해주자. 로그인을 제외한 모든 API 콜은 call 메서드로 요청되므로 여기에다 작업한다.
+API call을 할 때마다 로컬스토리지에 토큰이 존재하는 경우, 가져와 헤더에 포함시켜준다. 올바른 토큰이면 백엔드는 인증에 성공한다.
+
+ApiService.js
 
 ```js
 export function call(api, method, request) {
