@@ -1,0 +1,50 @@
+## 로컬 스토리지를 이용한 액세스 토큰 관리
+- 웹 스토리지를 이용하면 사용자의 브라우저에 데이터를 key-value 형태로 저장할 수 있다.
+  - 세션 스토리지 : 브라우저를 닫으면 사라짐
+  - 로컬 스토리지 : 브라우저를 닫아도 사라지지 않음
+
+![image](https://user-images.githubusercontent.com/43891587/197017580-f0541545-651b-40eb-a103-3f0604a7ce9a.png)
+
+로컬 스토리지는 각 애플리케이션 별로(도메인으로 구분) 따로 저장된다.
+
+![image](https://user-images.githubusercontent.com/43891587/197017681-4316f966-07fc-4940-832f-3e83b3a6255d.png)
+
+로그인 페이지(Login.js)를 수정하고, 로그인 시 ApiService.js의 signin 메서드가 호출되며 로컬스토리지에 토큰을 저장해준다.
+
+ApiService.js
+```
+export function signin(userDTO){
+    return call("/auth/signin", "POST", userDTO)
+    .then((response) => {
+        if(response.token) {
+            //로컬 스토리지에 토큰 저장
+            localStorage.setItem("ACCESS_TOKEN", response.token);
+            //token이 존재하는 경우 Todo 화면으로 리디렉트
+            window.location.href = "/";
+        }
+    });
+}
+```
+api 콜을 할 때마다 토큰을 꺼내와 헤더에 추가해주자. 로그인을 제외한 모든 API 콜은 call 메서드로 요청되므로, call에서 로컬스토리지에 토큰이 존재하는 경우
+헤더에 토큰을 추가한다.
+
+```
+export function call(api, method, request) {
+    let options = {
+        headers: new Headers({
+            "Content-Type": "application/json",
+        }),
+        url: API_BASE_URL + api,
+        method: method,
+    };
+
+    const accessToken = localStorage.getItem("ACCESS_TOKEN");
+    if (accessToken && accessToken !== null) {
+        headers.append("Authorization", "Bearer " + accessToken);
+    }
+```
+
+
+## 로그아웃과 글리치 해결
+
+## 계정 생성 페이지
