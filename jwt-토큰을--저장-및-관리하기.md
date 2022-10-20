@@ -12,7 +12,8 @@
 로그인 페이지(Login.js)를 수정하고, 로그인 시 ApiService.js의 signin 메서드가 호출되며 로컬스토리지에 토큰을 저장해준다.
 
 ApiService.js
-```
+
+```js
 export function signin(userDTO){
     return call("/auth/signin", "POST", userDTO)
     .then((response) => {
@@ -28,7 +29,7 @@ export function signin(userDTO){
 api 콜을 할 때마다 토큰을 꺼내와 헤더에 추가해주자. 로그인을 제외한 모든 API 콜은 call 메서드로 요청되므로, call에서 로컬스토리지에 토큰이 존재하는 경우
 헤더에 토큰을 추가한다.
 
-```
+```js
 export function call(api, method, request) {
     let options = {
         headers: new Headers({
