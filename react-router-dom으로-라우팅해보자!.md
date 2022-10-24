@@ -71,9 +71,9 @@ export default AppRouter;
 
 > 다른 라우터 컴포넌트로는 MemoryRouter, HashRouter, HistoryRouter, NativeRouter, StaticRouter가 존재
 
-경로에 따라 다른 컴포넌트를 실행해주기 위해 AppRouter를 가장 먼저 렌더링되도록 Index.js를 수정한다.
+경로에 따라 다른 컴포넌트를 실행해주기 위해 **AppRouter를 가장 먼저 렌더링**되도록 Index.js를 수정한다.
 
-```
+```js
 import React from 'react';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
